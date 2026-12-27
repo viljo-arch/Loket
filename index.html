@@ -332,9 +332,6 @@
       font-variant-numeric: tabular-nums; }
     #view-weather .temp.cold { color: var(--cold); }
     #view-weather .temp.warm { color: var(--warm); }
-    #wx-sun { display: flex; justify-content: space-between; margin-top: 12px;
-      padding: 10px 12px; background: var(--row); border-radius: 6px; font-size: 18px; }
-    #wx-sun b { font-variant-numeric: tabular-nums; }
     #wx-msg { padding: 8px 6px; color: var(--warm); font-size: 14px; }
     #view-weather button { height:48px; font-weight:700; }
 
@@ -451,34 +448,13 @@
       <a class="blue" href="https://www.malardalstrafik.se/">Mälardals&shy;trafik</a>
       <a class="blue" href="http://malartag.otag.se/">MT Översikt</a>
       <a class="yellow" href="intent://xn--tgstationen-x8a.se/#Intent;scheme=https;package=com.potatiz.tagtavlan;end">Tågstationen</a>
-      <a class="green" href="https://vr.crew.reges.cloud/">VR Crew</a>
-      <a class="green" href="https://launcher.onevr.vrse.cloud/navigation">OneVR</a>
       <button class="green" id="btnWeather" type="button">Väder</button>
-      <button id="btnLoco" type="button" aria-label="Öppna loksidan">
-        <svg viewBox="0 0 64 48" width="62" height="46" aria-hidden="true" fill="currentColor">
-          <path d="M6 8h20v4h-2v24H8V12H6zM24 20h26a6 6 0 0 1 6 6v10H24zM42 9h10l-2 4v7h-6v-7zM32 15h6v5h-6zM54 32l8 10H52z"/>
-          <path d="M11 15h10v9H11z" fill="#65b5ff"/>
-          <circle cx="15" cy="39" r="7"/><circle cx="33" cy="41" r="5"/><circle cx="46" cy="41" r="5"/>
-          <circle cx="15" cy="39" r="2.5" fill="#1c2838"/>
-        </svg>
-      </button>
       <div id="linkTrainInfo" aria-live="polite">
         <button id="btnStop" type="button"><span id="linkTrainNo"></span></button>
         <div class="link-route" id="linkRoute"></div>
         <div class="link-arrival"><div><span id="linkDeparture">–</span>-<span id="linkArrival">–</span></div><div>Restid <span id="linkDuration">–</span></div><div>Antal stationer <span id="linkStations">–</span></div><div>Förväntad ankomsttid <span id="linkExpected">–</span></div></div>
       </div>
   <img id="linksLogo" alt="Tillbaka till klockan" role="button" tabindex="0">
-    </main>
-  </div>
-
-  <!-- Loksida -->
-  <div id="view-loco" class="hidden">
-    <main>
-      <a href="https://drive.google.com/drive/u/0/mobile/folders/1OuIeaD9UzTLIYe4KXA5KwEmEXCTmggX7?usp=drive_link">Checklistor</a>
-      <a href="http://www.bromsax31.se/malar/">Bromsprocent</a>
-      <a href="intent://discord.com/channels/@me#Intent;scheme=https;package=com.discord;end">Discord</a>
-      <a href="intent://www.google.com/#Intent;scheme=https;package=com.android.chrome;end">Google</a>
-      <button id="locoBack" type="button">Tillbaka</button>
     </main>
   </div>
 
@@ -491,7 +467,6 @@
         <button id="wx-refresh" type="button">Uppdatera</button>
       </header>
       <div id="wx-list"></div>
-      <div id="wx-sun"></div>
       <div id="wx-msg" role="status"></div>
     </main>
   </div>
@@ -1197,7 +1172,6 @@
       const list = document.getElementById("wx-list");
       const msg = document.getElementById("wx-msg");
       const updated = document.getElementById("wx-updated");
-      const sun = document.getElementById("wx-sun");
 
       const sv = n => n.toLocaleString("sv-SE", { maximumFractionDigits: 1 });
 
@@ -1244,43 +1218,6 @@
         });
       }
 
-      // Uppsala: nautisk gryning (solen 12° under horisonten), skymning från solnedgången.
-      function twilight(lat, lon, y, m, d, rising, zenith) {
-        const r = Math.PI / 180;
-        const N = Math.round((Date.UTC(y, m - 1, d) - Date.UTC(y, 0, 0)) / 864e5);
-        const lngHour = lon / 15;
-        const t = N + ((rising ? 6 : 18) - lngHour) / 24;
-        const M = 0.9856 * t - 3.289;
-        const L = (((M + 1.916 * Math.sin(M * r) + 0.020 * Math.sin(2 * M * r) + 282.634) % 360) + 360) % 360;
-        let RA = (((Math.atan(0.91764 * Math.tan(L * r)) / r) % 360) + 360) % 360;
-        RA = (RA + Math.floor(L / 90) * 90 - Math.floor(RA / 90) * 90) / 15;
-        const sinDec = 0.39782 * Math.sin(L * r);
-        const cosDec = Math.cos(Math.asin(sinDec));
-        const cosH = (Math.cos(zenith * r) - sinDec * Math.sin(lat * r)) / (cosDec * Math.cos(lat * r));
-        if (cosH < -1 || cosH > 1) return null;
-        const H = (rising ? 360 - Math.acos(cosH) / r : Math.acos(cosH) / r) / 15;
-        const T = H + RA - 0.06571 * t - 6.622;
-        const UT = (((T - lngHour) % 24) + 24) % 24;
-        return new Date(Date.UTC(y, m - 1, d) + UT * 3600e3);
-      }
-
-      function renderSun() {
-        const [y, m, d] = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Stockholm" })
-          .format(new Date()).split("-").map(Number);
-        const fmt = dt => dt ? dt.toLocaleTimeString("sv-SE",
-          { timeZone: "Europe/Stockholm", hour: "2-digit", minute: "2-digit" }) : "–";
-        sun.textContent = "";
-        [["Gryning", twilight(59.8586, 17.6389, y, m, d, true, 102)],
-         ["Skymning", twilight(59.8586, 17.6389, y, m, d, false, 90.833)]].forEach(([label, dt]) => {
-          const span = document.createElement("span");
-          span.append(label + " ");
-          const b = document.createElement("b");
-          b.textContent = !dt && label === "Gryning" ? "ljust hela natten" : fmt(dt);
-          span.append(b);
-          sun.append(span);
-        });
-      }
-
       async function load() {
         msg.textContent = "";
         const url = "https://api.open-meteo.com/v1/forecast"
@@ -1293,7 +1230,6 @@
           if (!res.ok) throw new Error(res.status);
           const data = await res.json();
           render(data);
-          renderSun();
           updated.textContent = "Uppdaterad " + new Date().toLocaleTimeString("sv-SE",
             { hour: "2-digit", minute: "2-digit" });
         } catch (e) {
@@ -1312,7 +1248,6 @@
 
       function resumeWeather() {
         if (document.hidden || view.classList.contains("hidden") || timer !== null) return;
-        renderSun();
         load();
         timer = setInterval(load, 10 * 60 * 1000);
       }
@@ -1343,8 +1278,8 @@
       window.addEventListener("popstate", () => {
         if (!view.classList.contains("hidden")) closeWeather();
       });
-      document.getElementById("wx-refresh").addEventListener("click", () => { renderSun(); load(); });
-    })();
+      document.getElementById("wx-refresh").addEventListener("click", () => { load(); });
+})();
   </script>
 
   <script>
@@ -1381,7 +1316,7 @@
         const info = document.getElementById("linkTrainInfo");
         const buttons = links.querySelectorAll("main > a, main > button");
         const bottom = Math.max(...Array.from(buttons, b => b.getBoundingClientRect().bottom));
-        info.style.top = Math.max(bottom + 8, (bottom + r.top - info.offsetHeight) / 2) + "px";
+        info.style.top = bottom + Math.max(8, (r.top - bottom - info.offsetHeight) / 4) + "px";
       }
       from.addEventListener("click", place);
       window.addEventListener("resize", place);
@@ -1522,12 +1457,12 @@
     #linkTrainInfo .link-arrival > div:first-child { font-size:24px; color:var(--text); font-weight:500; gap:16px; }
     #view-links #linksLogo { filter:brightness(.85) saturate(.8); }
     #view-weather { --bg:#0b111b; --row:var(--panel); --text:var(--text-main,#e0e7f0); --dim:var(--muted); }
-    #view-weather .row, #wx-sun { border-radius:12px; }
+    #view-weather .row { border-radius:12px; }
     #view-weather button { border-color:var(--line); border-radius:10px; }
     button:focus-visible, input:focus-visible, a:focus-visible, [role="button"]:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
     #view-clock #depTime .dep-new { color:var(--red) !important; }
     #view-clock #depTime s { text-decoration-thickness:1px; }
-    #view-clock #bigValue.wait { font-size:clamp(40px,12vw,52px); letter-spacing:0; color:#c4c4c4; }
+    #view-clock #bigValue.wait { font-size:clamp(34px,10vw,44px); letter-spacing:0; color:#c4c4c4; }
     #view-clock #upcoming { width:100%; flex:1 1 0; min-height:150px; margin-bottom:14px; overflow-y:auto; overscroll-behavior:contain; touch-action:pan-y; -webkit-overflow-scrolling:touch; margin-top:8px; font-size:16px; color:var(--text); }
     #upcoming .up-row { display:grid; grid-template-columns:minmax(0,1fr) 40px 52px 52px; column-gap:8px; align-items:start; padding:6px 0; border-bottom:1px solid var(--line); line-height:1.3; text-align:left; }
     #upcoming .up-row > span:first-child { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
@@ -1563,16 +1498,7 @@
     #view-clock #btnAlarm.ringing { filter:none; opacity:1; border-color:var(--red); background:#6b1f26; }
     #view-clock #bigValue.wait { padding-right:58px; box-sizing:border-box; }
   
-    #view-links #btnLoco { grid-column:2; padding:0; }
-    #view-loco { position:fixed; inset:0; z-index:95; overflow-y:auto; background:var(--bg); }
-    #view-loco main { max-width:520px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:12px 10px;
-      padding:max(20px,env(safe-area-inset-top)) 18px max(16px,env(safe-area-inset-bottom)); }
-    #view-loco a, #view-loco button { display:flex; align-items:center; justify-content:center; min-width:0; height:68px;
-      padding:0 6px; border:1px solid var(--line); border-radius:14px; background:var(--surface); color:var(--text);
-      font-size:17px; font-weight:600; text-align:center; text-decoration:none; }
-    #view-loco a:active, #view-loco button:active { filter:brightness(1.25); }
-    #view-loco #locoBack { grid-column:1 / -1; margin-top:24px; }
-    #view-links main > #btnWeather { background:#8a4510; border-color:#c4681f; }
+    #view-links main > #btnWeather { grid-column:2; background:#8a4510; border-color:#c4681f; }
   </style>
   <script>
     // Larm vid första stationen: ringer när det är 2 minuter kvar till avgång.
@@ -1637,28 +1563,10 @@
   </script>
 
 <script>
-    (function () {
-      const view = document.getElementById("view-loco");
-      const close = () => view.classList.add("hidden");
-      document.getElementById("btnLoco").addEventListener("click", () => {
-        view.classList.remove("hidden");
-        view.scrollTop = 0;
-        history.pushState({ links: true, loco: true }, "");
-      });
-      // Både Tillbaka-knappen och telefonens bakåt går till länksidan.
-      document.getElementById("locoBack").addEventListener("click", () => {
-        if (history.state && history.state.loco) history.back();
-        else close();
-      });
-      window.addEventListener("popstate", close);
-    })();
-  </script>
-<script>
-    // Bakåtpilen: loksidan -> länksidan -> klockan, även efter besök på en länk.
+    // Bakåtpilen: länksidan -> klockan, även efter besök på en länk.
     (function () {
       const KEY = "tagVy";
       const links = document.getElementById("view-links");
-      const loco = document.getElementById("view-loco");
       const logo = document.getElementById("vrLogo");
       const push = () => { if (!(history.state && history.state.links)) history.pushState({ links: true }, ""); };
       logo.addEventListener("click", push);
@@ -1682,7 +1590,6 @@
         const train = sessionStorage.getItem(KEY);
         if (!train || !state || !(state.links || state.weather)) return;
         document.getElementById("trainNo").value = train;
-        if (state.loco) loco.classList.remove("hidden");
         await start();
         if (!clock.classList.contains("hidden")) logo.click();
       }
