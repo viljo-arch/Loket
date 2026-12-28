@@ -416,6 +416,7 @@
       <div id="delayValue" class="delay">—</div>
       
     </div>
+    <div id="cancelNotice" role="alert" hidden></div>
 
 
     <div class="main-block">
@@ -432,7 +433,7 @@
       <div id="bigValue" class="countdown invisible">120</div>
       <div class="divider timer-divider"></div>
       <div id="upcoming" aria-label="Kommande stationer"></div>
-      <img id="vrLogo" alt="VR" src="data:image/png;base64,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">
+      <img id="vrLogo" alt="Meny" src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2766%27%20height%3D%2748%27%20viewBox%3D%270%200%2066%2048%27%3E%3Crect%20x%3D%271%27%20y%3D%271%27%20width%3D%2764%27%20height%3D%2746%27%20rx%3D%2710%27%20fill%3D%27%232b4a75%27%20stroke%3D%27%235b86bd%27%20stroke-width%3D%272%27/%3E%3Cg%20fill%3D%27%239aa4b1%27%3E%3Crect%20x%3D%2722%27%20y%3D%2713%27%20width%3D%279%27%20height%3D%279%27%20rx%3D%272%27/%3E%3Crect%20x%3D%2735%27%20y%3D%2713%27%20width%3D%279%27%20height%3D%279%27%20rx%3D%272%27/%3E%3Crect%20x%3D%2722%27%20y%3D%2726%27%20width%3D%279%27%20height%3D%279%27%20rx%3D%272%27/%3E%3Crect%20x%3D%2735%27%20y%3D%2726%27%20width%3D%279%27%20height%3D%279%27%20rx%3D%272%27/%3E%3C/g%3E%3C/svg%3E">
     </div>
 
     <div class="footer-block">
@@ -446,7 +447,7 @@
   <div id="view-links" class="hidden">
     <main>
       <a class="blue" href="https://www.malardalstrafik.se/">Mälardals&shy;trafik</a>
-      <a class="blue" href="http://malartag.otag.se/">MT Översikt</a>
+      <a class="blue" id="linkTraffic" href="http://malartag.otag.se/">Trafik</a>
       <a class="yellow" href="intent://xn--tgstationen-x8a.se/#Intent;scheme=https;package=com.potatiz.tagtavlan;end">Tågstationen</a>
       <button class="green" id="btnWeather" type="button">Väder</button>
       <div id="linkTrainInfo" aria-live="polite">
@@ -636,7 +637,7 @@
       const runs = {};
       for (const item of items) {
         const planned = new Date(item.AdvertisedTimeAtLocation).getTime();
-        if (item.Canceled || !Number.isFinite(planned)) continue;
+        if (!Number.isFinite(planned)) continue;
         const date = String(item.DepartureDateOTN).slice(0, 10);
         const run = runs[date] || (runs[date] = { date, start: planned, end: planned });
         const latest = new Date(item.TimeAtLocation || item.EstimatedTimeAtLocation || planned).getTime();
@@ -651,6 +652,7 @@
     }
 
     let runDate = "";
+    let cancelText = "";
 
     async function fetchTimetable(apiKey, trainIdent, runDate = "") {
       // Utan känd tur hämtas gårdagens, dagens och morgondagens, så att tåg över midnatt följer med.
@@ -717,7 +719,7 @@
             timeLabel: new Date(epochMs).toLocaleTimeString("sv-SE", { hour: "2-digit", minute: "2-digit" })
           });
         } else if (item.ActivityType === "Ankomst") {
-          arrivalTimes[sig] = { time: hhmm(timeStr), newTime: hhmm(item.EstimatedTimeAtLocation) };
+          arrivalTimes[sig] = { ms: new Date(item.EstimatedTimeAtLocation || timeStr).getTime(), time: hhmm(timeStr), newTime: hhmm(item.EstimatedTimeAtLocation) };
           if (item.TimeAtLocation) { arrivedAt.add(sig); actualArrivals[sig] = item.TimeAtLocation; }
           if (item.TrackAtLocation) arrivalTracks[sig] = item.TrackAtLocation;
           if (!lastArrival || epochMs >= lastArrival.arrivalMs) {
@@ -735,6 +737,7 @@
 
       for (const d of departures) {
         d.arrived = arrivedAt.has(d.signature);
+        d.arrivalMs = arrivalTimes[d.signature]?.ms || 0;
         d.arrivalLabel = arrivalTimes[d.signature]?.time || "";
         d.newArrivalLabel = arrivalTimes[d.signature]?.newTime || "";
         d.track = arrivalTracks[d.signature] || d.depTrack || "";
@@ -761,7 +764,15 @@
         };
       }
 
-      return { stops: departures, route, terminus: end, runDate: chosenDate };
+      // En station räknas som inställd när alla dess ankomster och avgångar är inställda.
+      const running = new Set(items.filter(i => !i.Canceled).map(i => i.LocationSignature));
+      const dropped = [...new Set(items.filter(i => i.Canceled && !running.has(i.LocationSignature)).map(i => i.LocationSignature))];
+      const cancelText = !items.some(i => i.Canceled) ? ""
+        : !running.size ? "Tåget är inställt"
+        : dropped.length ? "Inställt: " + dropped.map(sig => stationMap[sig] || sig).join(", ")
+        : "Vissa avgångar eller ankomster är inställda";
+
+      return { stops: departures, route, terminus: end, runDate: chosenDate, cancelText };
     }
 
     function renderTrainHeader(trainNo) {
@@ -930,15 +941,30 @@
       if (index !== upcomingIndex) { upcomingIndex = index; list.scrollTop = 0; }
     }
 
+    // Rubriken över stationsnamnet, med grönt Dp efter vid driftplats.
+    function setStationLabel(stop, index) {
+      lblTop.textContent = index === 0 ? "INVÄNTAR AVGÅNGSTID" : stop.arrived ? "STATION" : "NÄSTA STATION";
+      if (index === 0 || !/driftplats/i.test(stop.placeType || "")) return;
+      const dp = document.createElement("span");
+      dp.className = "dp";
+      dp.textContent = " *";
+      lblTop.append(dp);
+    }
+
     function runTick() {
       const now = Date.now();
       subInfoEl.classList.remove("arrival");
       subInfoEl.textContent = "";
       depTimeEl.textContent = "";
 
-      // Klockan visas där nedräkningen står, utom vid nedräkning och AVGÅNG.
+      // Minuter kvar visas där nedräkningen står, utom vid sekundnedräkning och AVGÅNG.
       bigValueEl.className = "countdown clock";
-      bigValueEl.textContent = new Date(now).toLocaleTimeString("sv-SE", { hour: "2-digit", minute: "2-digit" });
+      bigValueEl.textContent = "";
+      const minutesTo = ms => Math.max(0, Math.ceil((ms - now) / 60000)) + " min";
+
+      const notice = document.getElementById("cancelNotice");
+      notice.textContent = cancelText;
+      notice.hidden = !cancelText;
 
       // AVGÅNG visas tills Trafikverket har rapporterat att tåget verkligen har avgått.
       const index = currentStopIndex(now);
@@ -963,8 +989,9 @@
       }
       if (blank) bigValueEl.classList.add("invisible");
 
-      // Ingen klocka vid slutstationen.
-      if (!current) bigValueEl.classList.add("invisible");
+      // Vid slutstationen visas minuter bara tills tåget har kommit fram.
+      if (!current && terminus && !terminus.actualLabel && terminus.estimatedMs > now) bigValueEl.textContent = minutesTo(terminus.estimatedMs);
+      else if (!current) bigValueEl.classList.add("invisible");
 
       if (!current && terminus && now <= Math.max(terminus.arrivalMs, terminus.estimatedMs) + 120000) {
         document.body.className = "";
@@ -975,6 +1002,15 @@
         subInfoEl.classList.add("arrival");
         subInfoEl.innerHTML = "Ankomsttid <b>" + terminus.timeLabel + "</b>\nBeräknad ankomsttid <b>" + terminus.estLabel + "</b>";
         trackInfoEl.textContent = terminus.track ? "Spår " + terminus.track : "";
+        return;
+      }
+
+      if (!current && !stops.length && cancelText) {
+        document.body.className = "";
+        lblTop.textContent = "INSTÄLLT";
+        stationNameEl.textContent = "";
+        trackInfoEl.textContent = "";
+        showPlaceType(null);
         return;
       }
 
@@ -1003,10 +1039,12 @@
 
       if (diffSec > 120 || enRoute) {
         document.body.className = "";
-        lblTop.textContent = index === 0 ? "INVÄNTAR AVGÅNGSTID" : current.arrived ? "STATION" : "NÄSTA STATION";
+        setStationLabel(current, index);
         stationNameEl.textContent = current.name;
         stationNameEl.classList.remove("hidden");
         showDepTime(current);
+        // På väg: tid till ankomst. Vid station: tid till avgång.
+        if (index > 0) bigValueEl.textContent = "~ " + minutesTo(current.arrived ? current.departureMs : current.arrivalMs || current.departureMs);
         // Första stationen: tid kvar till avgång tills 120-sekundersnedräkningen börjar.
         if (index === 0) {
           const min = Math.ceil(diffSec / 60);
@@ -1015,7 +1053,7 @@
         }
       } else if (diffSec >= 0) {
         document.body.className = "state-countdown";
-        lblTop.textContent = index === 0 ? "INVÄNTAR AVGÅNGSTID" : current.arrived ? "STATION" : "NÄSTA STATION";
+        setStationLabel(current, index);
         stationNameEl.textContent = current.name;
         stationNameEl.classList.remove("hidden");
         bigValueEl.className = "countdown" + (diffSec <= 30 ? " urgent" : diffSec > 60 ? " dim" : "");
@@ -1024,7 +1062,7 @@
         return;
       } else {
         document.body.className = "state-departure";
-        lblTop.textContent = index === 0 ? "INVÄNTAR AVGÅNGSTID" : current.arrived ? "STATION" : "NÄSTA STATION";
+        setStationLabel(current, index);
         stationNameEl.textContent = current.name;
         stationNameEl.classList.remove("hidden");
         bigValueEl.className = "avgang";
@@ -1046,6 +1084,7 @@
           await addPlaceTypesToStops(timetable.terminus ? [...timetable.stops, timetable.terminus] : timetable.stops);
           if (id !== session) return;
           stops = timetable.stops;
+          cancelText = timetable.cancelText;
           terminus = timetable.terminus;
           routeLabel = timetable.route;
           lastTimetableRefresh = Date.now();
@@ -1067,8 +1106,10 @@
 
     // Klar: ankomsten är rapporterad, eller 30 minuter har gått sedan beräknad ankomst.
     function journeyDone(now) {
+      // Helt inställt tåg: sluta hämta och låt skärmen slockna.
+      if (!stops.length && cancelText === "Tåget är inställt") return true;
       if (currentStopIndex(now) !== -1) return false;
-      if (!terminus) return now > stops[stops.length - 1].departureMs + 3600000;
+      if (!terminus) return stops.length > 0 && now > stops[stops.length - 1].departureMs + 3600000;
       const end = Math.max(terminus.arrivalMs, terminus.estimatedMs);
       return (Boolean(terminus.actualLabel) && now > end + 120000) || now > end + 1800000;
     }
@@ -1097,11 +1138,12 @@
       requestWakeLock();
       try {
         const timetable = await fetchTimetable(apiKey, trainNo);
-        if (!timetable.stops.length) throw new Error("Hittade inga avgångar för tåget i dag");
+        if (!timetable.stops.length) throw new Error(timetable.cancelText === "Tåget är inställt" ? timetable.cancelText : "Hittade inga avgångar för tåget i dag");
         localStorage.setItem(API_KEY_STORAGE, apiKey);
         const id = ++session;
         runDate = timetable.runDate;
         stops = timetable.stops;
+        cancelText = timetable.cancelText;
         terminus = timetable.terminus;
         routeLabel = timetable.route;
         renderTrainHeader(trainNo, routeLabel);
@@ -1316,7 +1358,9 @@
         const info = document.getElementById("linkTrainInfo");
         const buttons = links.querySelectorAll("main > a, main > button");
         const bottom = Math.max(...Array.from(buttons, b => b.getBoundingClientRect().bottom));
-        info.style.top = bottom + Math.max(8, (r.top - bottom - info.offsetHeight) / 4) + "px";
+        const free = r.top - bottom - info.offsetHeight;
+        // Lite extra luft ovanför, men utan att blocket går in i knappen längst ner.
+        info.style.top = bottom + Math.max(8, Math.min(free / 4 + 24, free - 8)) + "px";
       }
       from.addEventListener("click", place);
       window.addEventListener("resize", place);
@@ -1499,6 +1543,21 @@
     #view-clock #bigValue.wait { padding-right:58px; box-sizing:border-box; }
   
     #view-links main > #btnWeather { grid-column:2; background:#8a4510; border-color:#c4681f; }
+      /* Grå menyknapp utan dämpningsfilter */
+    #view-clock #vrLogo, #view-links #linksLogo { filter:none; }
+      /* Mindre text för minuter kvar */
+    #view-clock #bigValue.clock { font-size:clamp(32px,9vw,40px); }
+      /* Meddelande om inställt tåg */
+    #cancelNotice { width:100%; box-sizing:border-box; margin:8px 0; padding:8px 12px; border:1px solid #ff8080; border-radius:8px; color:#ff8080; font-size:18px; font-weight:600; text-align:center; }
+      /* Aningen mindre siffror vid nedräkningen */
+    #view-clock #bigValue.countdown:not(.clock):not(.wait) { font-size:clamp(54px,16vw,84px); }
+      /* Ljusare text på informationssidan */
+    #linkTrainInfo, #linkTrainInfo .link-arrival, #linkTrainInfo .link-arrival > div:first-child { color:#e3e7ec; }
+      /* Trafik i egen ton, Väder lite längre ner */
+    #view-links main > #linkTraffic { background:#3a2b55; border-color:#5d4a80; }
+    #view-links main > #btnWeather { position:relative; top:16px; }
+      /* Grönt Dp vid driftplats */
+    #view-clock .label .dp { color:inherit; display:inline-block; width:0; white-space:pre; overflow:visible; }
   </style>
   <script>
     // Larm vid första stationen: ringer när det är 2 minuter kvar till avgång.
