@@ -845,7 +845,10 @@
       }
       const minutes = deviation.minutes;
       const value = minutes > 0 ? "+" + minutes : String(minutes);
-      delayValueEl.textContent = value + " (" + deviation.station + ")";
+      const place = document.createElement("span");
+      place.className = "delay-place";
+      place.textContent = "(" + deviation.station + ")";
+      delayValueEl.replaceChildren(value + " min", place);
       delayValueEl.className = "delay" + (minutes > 0 ? " late" : minutes < 0 ? " early" : "");
     }
 
@@ -1558,6 +1561,18 @@
     #view-links main > #btnWeather { position:relative; top:16px; }
       /* Grönt Dp vid driftplats */
     #view-clock .label .dp { color:inherit; display:inline-block; width:0; white-space:pre; overflow:visible; }
+      /* Aningen gråare text i stationslistan (röda nya tider behåller sin färg) */
+    #view-clock #upcoming .up-row:not(.up-head) { color:#bcc4cf; }
+      /* Samma grå ton som i stationslistan */
+    #linkTrainInfo .link-arrival, #linkTrainInfo .link-arrival > div:first-child { color:#bcc4cf; }
+      /* Lättare förseningstext: siffran i färg, platsen mindre och grå */
+    #view-clock #delayValue { font-size:20px; font-weight:500; font-variant-numeric:tabular-nums; }
+    #view-clock #delayValue .delay-place { margin-left:8px; font-size:inherit; font-weight:inherit; color:inherit; }
+      /* Smalare förseningsrad: det nedre strecket närmare texten */
+    #view-clock .top-bar { min-height:0; padding-bottom:0; line-height:1.15; }
+      /* Lika mycket luft över och under förseningstexten */
+    #view-clock { padding-top:max(8px,env(safe-area-inset-top)); }
+    #view-clock .top-bar { padding:0 0 8px; }
   </style>
   <script>
     // Larm vid första stationen: ringer när det är 2 minuter kvar till avgång.
